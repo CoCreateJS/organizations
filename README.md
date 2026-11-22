@@ -150,7 +150,7 @@ require database-enforced uniqueness.
 This path prepares the repository through APIs; it does not clone a local
 checkout or run `coc upload`. Initial application publication remains a separate
 next stage. Cluster UI creation only selects existing storage and creates
-cluster/server resources; it does not repeat signup. Cluster master checkout and application publishing
+cluster/server resources; it does not repeat signup. Cluster primary checkout and application publishing
 remain separate from signup's database and repository creation.
 
 Initialize after the server is ready:
@@ -172,7 +172,7 @@ After provisioning the tenant database and initial organization/user/key data, t
 
 The server then activates the tenant API record with the returned references and host keys before reporting signup ready. No private key is copied into the platform organization, workflow payload, GitHub request, repository config or signup response. Failed registration/persistence leaves signup failed and its credential pending; retries/cleanup are not automatic. GitHub integration credentials require repository Administration write permission to register deploy keys. Deploy keys have no built-in expiration; explicit rotation is deferred. GitHub may still revoke/delete keys, including when the PAT used to create a deploy key is deleted.
 
-Node masters retrieve this credential from their own organization's API record at startup and before shutdown push. Rotation and initial application upload remain separate work.
+Node primaries retrieve this credential from their own organization's API record at startup and before shutdown push. Rotation and initial application upload remain separate work.
 
 ### Organization cluster
 
