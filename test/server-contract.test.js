@@ -48,7 +48,7 @@ test('GitHub host verification accepts only explicit SSH public keys', () => {
 test('workflow configuration is isolated between server instances and contains no local Git lifecycle options', async t => {
     t.mock.method(config, 'get', () => undefined);
     t.mock.method(config, 'query', async () => undefined);
-    const server = { organization_id: 'platform', db: {} };
+    const server = { organizationId: 'platform', db: {} };
     const customized = await resolveOrganizationsConfig(server, {
         clusterProvisioning: { scaleIn: { minClusterSize: 1 } },
         repositoryProvisioning: { api: 'custom-github' }, databaseProvisioning: { regionName: 'region-one' }
@@ -69,7 +69,7 @@ test('an empty CRUD error list is treated as an empty lookup, without provisioni
     const requests = [];
     let response;
     const service = await init({
-        organization_id: 'platform',
+        organizationId: 'platform',
         db: { execute: async request => {
             requests.push(request);
             return { object: [], error: [] };
@@ -79,12 +79,12 @@ test('an empty CRUD error list is treated as an empty lookup, without provisioni
         socket: { send() { assert.fail("Component must use server.send"); } }
     });
     await service.create({
-        organization_id: 'source',
-        user_id: 'user',
+        organizationId: 'source',
+        userId: 'user',
         host: 'source.test',
         socketId: 'socket-1',
         clientId: 'client-1',
-        socket: { organization_id: 'forged', user_id: 'forged', host: 'forged.test' },
+        socket: { organizationId: 'forged', userId: 'forged', host: 'forged.test' },
         organization: { host: [{ name: 'tenant.test' }] }
     });
     assert.equal(response.success, false);

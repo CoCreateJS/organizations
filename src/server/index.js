@@ -30,7 +30,7 @@ async function createOrganization(data) {
         array: "organizations",
         object: {
             ...data.organization,
-            owner: data.user_id
+            owner: data.userId
         }
     };
 

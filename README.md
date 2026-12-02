@@ -204,7 +204,7 @@ the managed-cluster role and returns its secret with the organization response.
 Startup injection and the key's later consumer remain separate follow-up work.
 
 
-Managed cluster metadata is stored as manager: { organization_id, host, for }: the first
+Managed cluster metadata is stored as manager: { organizationId, host, for }: the first
 two values identify the platform, and for is the tenant organization ID. Signup assigns
 these from trusted runtime context and stores the same relationship in both cluster copies.
 name starts as the generated organization ID but is a display label and can be renamed.
