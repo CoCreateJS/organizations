@@ -25,7 +25,7 @@ let server;
 
 async function createOrganization(data) {
     const organization = {
-        method: "object.create",
+        method: "db.object.create",
         host: data.host,
         array: "organizations",
         object: {

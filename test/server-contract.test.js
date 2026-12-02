@@ -90,5 +90,5 @@ test('an empty CRUD error list is treated as an empty lookup, without provisioni
     assert.equal(response.success, false);
     assert.equal(response.message, "Unable to resolve the signed-in user's credential");
     assert.equal(requests.length, 1);
-    assert.equal(requests[0].method, 'object.read');
+    assert.equal(requests[0].method, 'db.object.read');
 });
