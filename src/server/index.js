@@ -35,7 +35,7 @@ async function createOrganization(data) {
     };
 
     try {
-        await server.crud.send(organization);
+        await server.db.execute(organization);
 
         if (organization.error) {
             data.error = organization.error;
@@ -60,7 +60,7 @@ const Organizations = {
  * @environment server
  */
 export function init(Server) {
-    if (!Server?.crud || !Server?.on) {
+    if (!Server?.db || !Server?.on) {
         throw new Error("An initialized CoCreate server is required");
     }
     server = Server;

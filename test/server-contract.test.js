@@ -48,7 +48,7 @@ test('GitHub host verification accepts only explicit SSH public keys', () => {
 test('workflow configuration is isolated between server instances and contains no local Git lifecycle options', async t => {
     t.mock.method(config, 'get', () => undefined);
     t.mock.method(config, 'query', async () => undefined);
-    const server = { organization_id: 'platform', crud: {} };
+    const server = { organization_id: 'platform', db: {} };
     const customized = await resolveOrganizationsConfig(server, {
         clusterProvisioning: { scaleIn: { minClusterSize: 1 } },
         repositoryProvisioning: { api: 'custom-github' }, databaseProvisioning: { regionName: 'region-one' }
@@ -70,7 +70,7 @@ test('an empty CRUD error list is treated as an empty lookup, without provisioni
     let response;
     const service = await init({
         organization_id: 'platform',
-        crud: { send: async request => {
+        db: { execute: async request => {
             requests.push(request);
             return { object: [], error: [] };
         } },
