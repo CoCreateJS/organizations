@@ -22,7 +22,7 @@ async function createAction(action) {
 async function create(organization, action) {
     try {
         const response = await Crud.socket.send({
-            method: 'createOrganization',
+            execute: 'createOrganization',
             organization,
             broadcastClient: false
         });
